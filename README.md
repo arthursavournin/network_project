@@ -17,6 +17,7 @@ Conception, construction (Cisco Packet Tracer 9.0.1) et évaluation du réseau d
 | `scripts/graphiques.py` | Génère les graphiques à partir du CSV |
 | `scripts/rapport.py` | Génère le rapport Word |
 | `rapport_projet_final.docx` | Rapport |
+| `presentation_projet_final.pptx` | Présentation (10 slides) |
 
 ## Reproduire les résultats
 
