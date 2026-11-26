@@ -10,12 +10,10 @@ Conception, construction (Cisco Packet Tracer 9.0.1) et évaluation du réseau d
 | `pme_base.pkt` | Réseau complet, **sans** routage entre les étages (base commune) |
 | `pme_statique.pkt` | Base + routage statique (référence / baseline) |
 | `pme_ospf.pkt` | Base + OSPF |
-| `configs/` | Configurations des routeurs (à coller dans le CLI) + README de construction pas à pas |
+| `configs/` | Configurations des routeurs (à coller dans le CLI)|
 | `protocole_mesures.md` | Protocole des expériences, étape par étape |
 | `resultats/mesures.csv` | Mesures brutes |
 | `resultats/figures/` | Graphiques |
-| `scripts/graphiques.py` | Génère les graphiques à partir du CSV |
-| `scripts/rapport.py` | Génère le rapport Word |
 | `rapport_projet_final.docx` | Rapport |
 | `presentation_projet_final.pptx` | Présentation (10 slides) |
 
@@ -24,12 +22,7 @@ Conception, construction (Cisco Packet Tracer 9.0.1) et évaluation du réseau d
 1. Ouvrir `pme_statique.pkt` ou `pme_ospf.pkt` dans Packet Tracer 9.0.1 et attendre 1 minute.
 2. Suivre `protocole_mesures.md`.
 3. Ajouter les mesures dans `resultats/mesures.csv`.
-4. Générer les graphiques et le rapport (Python 3, `matplotlib`, `python-docx`) :
-   ```bash
-   pip install matplotlib python-docx
-   python3 scripts/graphiques.py
-   python3 scripts/rapport.py
-   ```
+4. Créer les graphiques et le rapport 
 
 ## Le réseau en bref
 
