@@ -1,0 +1,62 @@
+! =====================================================================
+! R3 - Routeur du RDC (salle serveurs) + routeur de bordure vers le FAI
+! Config de base : adresses + NAT/PAT + route par defaut vers le FAI.
+! Le routage interne est a part (voir 2_routage/).
+!
+! AVANT : eteindre R3 (onglet Physical), inserer un module HWIC-2T dans
+! le premier slot HWIC, rallumer. Il apparait comme Serial0/0/0.
+! (verifier avec "show ip interface brief" et adapter si le nom differe)
+! =====================================================================
+enable
+configure terminal
+hostname R3
+no ip domain-lookup
+!
+! --- LAN Serveurs : 172.16.30.0/24 ----------------------------------
+interface GigabitEthernet0/0
+ description LAN RDC - Serveurs
+ ip address 172.16.30.1 255.255.255.0
+ ip nat inside
+ no shutdown
+ exit
+!
+! --- Lien rapide vers R2 : 172.16.255.4/30 --------------------------
+interface GigabitEthernet0/1
+ description Lien vers R2
+ ip address 172.16.255.6 255.255.255.252
+ ip nat inside
+ no shutdown
+ exit
+!
+! --- Lien lent (secours) vers R1 : 172.16.255.8/30 ------------------
+interface GigabitEthernet0/2
+ description Lien lent vers R1 (secours)
+ ip address 172.16.255.10 255.255.255.252
+ ! Meme valeur que de l'autre cote (R1), sinon le cout OSPF serait
+ ! different selon le sens
+ bandwidth 10000
+ ip nat inside
+ no shutdown
+ exit
+!
+! --- Liaison WAN vers le FAI : 203.0.113.0/30 (adresse publique) ----
+interface Serial0/0/0
+ description WAN vers FAI
+ ip address 203.0.113.2 255.255.255.252
+ ip nat outside
+ no shutdown
+ exit
+!
+! --- NAT / PAT ------------------------------------------------------
+! access-list 1 ne filtre rien : elle dit QUELLES adresses on traduit
+! (tout le bloc de l'entreprise 172.16.0.0/16)
+access-list 1 permit 172.16.0.0 0.0.255.255
+! Toutes ces adresses sortent avec l'IP de S0/0/0 (203.0.113.2).
+! "overload" = PAT : les sessions sont distinguees par les ports
+ip nat inside source list 1 interface Serial0/0/0 overload
+!
+! --- Route par defaut : tout ce qui n'est pas connu part vers le FAI -
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+!
+end
+write memory

@@ -1,0 +1,41 @@
+! =====================================================================
+! FAI - Routeur du fournisseur d'acces (represente "Internet")
+!
+! AVANT : eteindre le routeur, inserer un module HWIC-2T, rallumer.
+! Cable R3 <-> FAI : "Serial DCE", en cliquant D'ABORD sur le FAI.
+! Le cote DCE fournit l'horloge du lien, d'ou le "clock rate" ci-dessous.
+! (verifier avec "show controllers Serial0/0/0" : doit afficher DCE)
+!
+! Le FAI n'a besoin d'AUCUNE route : ses 3 reseaux sont directement
+! connectes. Il ne connait ni 172.16.0.0 ni 192.168.0.0 : c'est pour ca
+! que le NAT est obligatoire.
+! =====================================================================
+enable
+configure terminal
+hostname FAI
+no ip domain-lookup
+!
+! --- "Internet" : 198.51.100.0/24 (SRV-INTERNET en .10) -------------
+interface GigabitEthernet0/0
+ description Internet (SRV-INTERNET)
+ ip address 198.51.100.1 255.255.255.0
+ no shutdown
+ exit
+!
+! --- Ligne invites : 203.0.113.4/30 (WRT300N en .6) -----------------
+interface GigabitEthernet0/1
+ description Ligne Wi-Fi invites (WRT300N)
+ ip address 203.0.113.5 255.255.255.252
+ no shutdown
+ exit
+!
+! --- Ligne entreprise : 203.0.113.0/30 (R3 en .2) -------------------
+interface Serial0/0/0
+ description WAN vers entreprise (R3)
+ ip address 203.0.113.1 255.255.255.252
+ clock rate 64000
+ no shutdown
+ exit
+!
+end
+write memory

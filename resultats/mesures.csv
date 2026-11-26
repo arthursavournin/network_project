@@ -1,0 +1,19 @@
+experience,variante,essai,envoyes,recus,perdus,retabli,commentaire
+panne_R1R2,statique,1,30,10,20,non,coupure apres 10 reponses
+panne_R1R2,statique,2,20,8,12,non,coupure apres 8 reponses
+panne_R1R2,statique,3,20,8,12,non,coupure apres 8 reponses (fin du ping deduite : lien toujours coupe)
+retour_lien,statique,1,20,16,4,oui,lien rallume apres ~4 pings perdus
+retour_lien,statique,2,20,16,4,oui,lien rallume apres ~4 pings perdus
+panne_R1R2,ospf,1,20,19,1,oui,detour R2>R3>R1 (TTL 126->125)
+panne_R1R2,ospf,2,20,19,1,oui,tracert apres panne : 172.16.20.1 > 172.16.255.6 > 172.16.255.9 > 172.16.10.50
+panne_R1R2,ospf,3,20,19,1,oui,
+panne_R1R2,ospf,4,20,19,1,oui,
+panne_R1R2,ospf,5,20,19,1,oui,
+panne_R1R2,ospf,6,20,19,1,oui,
+panne_R1R2,ospf,7,20,19,1,oui,
+panne_R1R2,ospf,8,20,19,1,oui,
+panne_R1R2,ospf,9,20,19,1,oui,
+panne_R1R2,ospf,10,20,19,1,oui,
+retour_lien,ospf,1,20,20,0,oui,reste sur le detour pendant le ping ; retour au chemin rapide apres reformation du voisinage OSPF
+retour_lien,ospf,2,20,20,0,oui,
+retour_lien,ospf,3,20,20,0,oui,

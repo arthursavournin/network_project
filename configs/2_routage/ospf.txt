@@ -1,0 +1,50 @@
+! =====================================================================
+! VARIANTE 2 - OSPF (etat de liens = Dijkstra)
+! A appliquer dans le fichier pme_ospf.pkt, APRES la config de base.
+!
+! Chaque routeur connait la carte complete du reseau et calcule lui-meme
+! les plus courts chemins avec Dijkstra. Metrique = cout = 10^8 / bande
+! passante : 1 pour un lien Gigabit, 10 pour le lien lent (bandwidth 10000).
+! -> de R1 vers les serveurs : par R2 = 1 + 1 = 2  <  direct = 10
+!    donc OSPF passe par R2 (le chemin rapide).
+!
+! router ospf 1 : "1" = numero de processus local, sans importance
+! router-id     : nom du routeur dans le graphe (lisible dans les "show")
+! network ... 0.0.255.255 area 0 : masque inverse du /16 -> active OSPF sur
+!                 toutes les interfaces en 172.16.x.x, dans une seule zone
+! =====================================================================
+
+
+! ------------------------------ R1 -----------------------------------
+enable
+configure terminal
+router ospf 1
+ router-id 1.1.1.1
+ network 172.16.0.0 0.0.255.255 area 0
+ exit
+end
+write memory
+
+
+! ------------------------------ R2 -----------------------------------
+enable
+configure terminal
+router ospf 1
+ router-id 2.2.2.2
+ network 172.16.0.0 0.0.255.255 area 0
+ exit
+end
+write memory
+
+
+! ------------------------------ R3 -----------------------------------
+enable
+configure terminal
+router ospf 1
+ router-id 3.3.3.3
+ network 172.16.0.0 0.0.255.255 area 0
+ ! Annonce la route par defaut (vers le FAI) a R1 et R2
+ default-information originate
+ exit
+end
+write memory

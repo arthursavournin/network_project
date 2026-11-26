@@ -1,0 +1,49 @@
+! =====================================================================
+! VARIANTE 1 - ROUTAGE STATIQUE (baseline)
+! A appliquer dans le fichier pme_statique.pkt, APRES la config de base.
+!
+! Choix de l'administrateur : tout le trafic passe par les liens rapides
+! (R1 <-> R2 <-> R3). Le lien lent R1 <-> R3 n'est pas utilise.
+! Aucune route de secours : si un lien tombe, rien ne se reconfigure.
+! C'est justement ce qu'on veut comparer a OSPF.
+!
+! Syntaxe : ip route <reseau destination> <masque> <prochain saut>
+! =====================================================================
+
+
+! ------------------------------ R1 -----------------------------------
+enable
+configure terminal
+! Etage 2 : par R2
+ip route 172.16.20.0 255.255.255.0 172.16.255.2
+! Serveurs : par R2 (lien rapide), pas par le lien lent direct
+ip route 172.16.30.0 255.255.255.0 172.16.255.2
+! Internet (tout le reste) : par R2, qui passera a R3
+ip route 0.0.0.0 0.0.0.0 172.16.255.2
+end
+write memory
+
+
+! ------------------------------ R2 -----------------------------------
+enable
+configure terminal
+! Etage 1 : par R1
+ip route 172.16.10.0 255.255.255.0 172.16.255.1
+! Serveurs : par R3
+ip route 172.16.30.0 255.255.255.0 172.16.255.6
+! Internet : par R3
+ip route 0.0.0.0 0.0.0.0 172.16.255.6
+end
+write memory
+
+
+! ------------------------------ R3 -----------------------------------
+! (la route par defaut vers le FAI est deja dans la config de base)
+enable
+configure terminal
+! Etage 1 : par R2 (lien rapide)
+ip route 172.16.10.0 255.255.255.0 172.16.255.5
+! Etage 2 : par R2
+ip route 172.16.20.0 255.255.255.0 172.16.255.5
+end
+write memory
