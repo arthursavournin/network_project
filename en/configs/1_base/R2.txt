@@ -1,0 +1,35 @@
+! =====================================================================
+! R2 - Floor 2 router (Technical / Sales + meeting room)
+! Base config: addresses + DHCP relay. Routing is separate
+! (see 2_routing/).
+! =====================================================================
+enable
+configure terminal
+hostname R2
+no ip domain-lookup
+!
+! --- Floor 2 LAN: 172.16.20.0/24 ------------------------------------
+interface GigabitEthernet0/0
+ description Floor 2 LAN - Technical and Sales
+ ip address 172.16.20.1 255.255.255.0
+ ! DHCP relay to SRV-INFRA (wired PCs + staff Wi-Fi laptops)
+ ip helper-address 172.16.30.10
+ no shutdown
+ exit
+!
+! --- Fast link to R1: 172.16.255.0/30 -------------------------------
+interface GigabitEthernet0/1
+ description Link to R1
+ ip address 172.16.255.2 255.255.255.252
+ no shutdown
+ exit
+!
+! --- Fast link to R3: 172.16.255.4/30 -------------------------------
+interface GigabitEthernet0/2
+ description Link to R3
+ ip address 172.16.255.5 255.255.255.252
+ no shutdown
+ exit
+!
+end
+write memory

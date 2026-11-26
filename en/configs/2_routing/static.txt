@@ -1,0 +1,49 @@
+! =====================================================================
+! VARIANT 1 - STATIC ROUTING (baseline)
+! Apply in the file network_static.pkt, AFTER the base config.
+!
+! Administrator's choice: all traffic uses the fast links
+! (R1 <-> R2 <-> R3). The slow R1 <-> R3 link is not used.
+! No backup route: if a link goes down, nothing reconfigures itself.
+! This is exactly what we want to compare with OSPF.
+!
+! Syntax: ip route <destination network> <mask> <next hop>
+! =====================================================================
+
+
+! ------------------------------ R1 -----------------------------------
+enable
+configure terminal
+! Floor 2: via R2
+ip route 172.16.20.0 255.255.255.0 172.16.255.2
+! Servers: via R2 (fast link), not via the direct slow link
+ip route 172.16.30.0 255.255.255.0 172.16.255.2
+! Internet (everything else): via R2, which forwards to R3
+ip route 0.0.0.0 0.0.0.0 172.16.255.2
+end
+write memory
+
+
+! ------------------------------ R2 -----------------------------------
+enable
+configure terminal
+! Floor 1: via R1
+ip route 172.16.10.0 255.255.255.0 172.16.255.1
+! Servers: via R3
+ip route 172.16.30.0 255.255.255.0 172.16.255.6
+! Internet: via R3
+ip route 0.0.0.0 0.0.0.0 172.16.255.6
+end
+write memory
+
+
+! ------------------------------ R3 -----------------------------------
+! (the default route to the ISP is already in the base config)
+enable
+configure terminal
+! Floor 1: via R2 (fast link)
+ip route 172.16.10.0 255.255.255.0 172.16.255.5
+! Floor 2: via R2
+ip route 172.16.20.0 255.255.255.0 172.16.255.5
+end
+write memory

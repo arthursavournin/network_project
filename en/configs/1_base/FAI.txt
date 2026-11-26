@@ -1,0 +1,43 @@
+! =====================================================================
+! FAI - Internet Service Provider (ISP) router (represents "the Internet")
+! ("FAI" is the French acronym for ISP; the device keeps this name in
+!  the Packet Tracer files.)
+!
+! BEFORE: power the router off, insert an HWIC-2T module, power it on.
+! R3 <-> FAI cable: "Serial DCE", clicking on the FAI FIRST.
+! The DCE side provides the link clock, hence the "clock rate" below.
+! (check with "show controllers Serial0/0/0": it must show DCE)
+!
+! The FAI needs NO route: its 3 networks are directly connected.
+! It knows neither 172.16.0.0 nor 192.168.0.0: this is why NAT is
+! mandatory.
+! =====================================================================
+enable
+configure terminal
+hostname FAI
+no ip domain-lookup
+!
+! --- "Internet": 198.51.100.0/24 (SRV-INTERNET at .10) --------------
+interface GigabitEthernet0/0
+ description Internet (SRV-INTERNET)
+ ip address 198.51.100.1 255.255.255.0
+ no shutdown
+ exit
+!
+! --- Guest line: 203.0.113.4/30 (WRT300N at .6) ---------------------
+interface GigabitEthernet0/1
+ description Guest Wi-Fi line (WRT300N)
+ ip address 203.0.113.5 255.255.255.252
+ no shutdown
+ exit
+!
+! --- Company line: 203.0.113.0/30 (R3 at .2) ------------------------
+interface Serial0/0/0
+ description WAN to company (R3)
+ ip address 203.0.113.1 255.255.255.252
+ clock rate 64000
+ no shutdown
+ exit
+!
+end
+write memory

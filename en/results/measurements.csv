@@ -1,0 +1,19 @@
+experiment,variant,trial,sent,received,lost,recovered,comment
+link_failure_R1R2,static,1,30,10,20,no,cut after 10 replies
+link_failure_R1R2,static,2,20,8,12,no,cut after 8 replies
+link_failure_R1R2,static,3,20,8,12,no,cut after 8 replies (end of ping inferred: link still down)
+link_recovery,static,1,20,16,4,yes,link back up after ~4 lost pings
+link_recovery,static,2,20,16,4,yes,link back up after ~4 lost pings
+link_failure_R1R2,ospf,1,20,19,1,yes,detour R2>R3>R1 (TTL 126->125)
+link_failure_R1R2,ospf,2,20,19,1,yes,tracert after failure: 172.16.20.1 > 172.16.255.6 > 172.16.255.9 > 172.16.10.50
+link_failure_R1R2,ospf,3,20,19,1,yes,
+link_failure_R1R2,ospf,4,20,19,1,yes,
+link_failure_R1R2,ospf,5,20,19,1,yes,
+link_failure_R1R2,ospf,6,20,19,1,yes,
+link_failure_R1R2,ospf,7,20,19,1,yes,
+link_failure_R1R2,ospf,8,20,19,1,yes,
+link_failure_R1R2,ospf,9,20,19,1,yes,
+link_failure_R1R2,ospf,10,20,19,1,yes,
+link_recovery,ospf,1,20,20,0,yes,stays on the detour during the ping; back to the fast path once the OSPF adjacency is re-formed
+link_recovery,ospf,2,20,20,0,yes,
+link_recovery,ospf,3,20,20,0,yes,

@@ -1,0 +1,50 @@
+! =====================================================================
+! VARIANT 2 - OSPF (link state = Dijkstra)
+! Apply in the file network_ospf.pkt, AFTER the base config.
+!
+! Each router knows the full map of the network and computes the
+! shortest paths itself with Dijkstra. Metric = cost = 10^8 / bandwidth:
+! 1 for a Gigabit link, 10 for the slow link (bandwidth 10000).
+! -> from R1 to the servers: via R2 = 1 + 1 = 2  <  direct = 10
+!    so OSPF goes through R2 (the fast path).
+!
+! router ospf 1 : "1" = local process number, not important
+! router-id     : name of the router in the graph (readable in "show")
+! network ... 0.0.255.255 area 0 : wildcard mask of the /16 -> enables
+!                 OSPF on every 172.16.x.x interface, in a single area
+! =====================================================================
+
+
+! ------------------------------ R1 -----------------------------------
+enable
+configure terminal
+router ospf 1
+ router-id 1.1.1.1
+ network 172.16.0.0 0.0.255.255 area 0
+ exit
+end
+write memory
+
+
+! ------------------------------ R2 -----------------------------------
+enable
+configure terminal
+router ospf 1
+ router-id 2.2.2.2
+ network 172.16.0.0 0.0.255.255 area 0
+ exit
+end
+write memory
+
+
+! ------------------------------ R3 -----------------------------------
+enable
+configure terminal
+router ospf 1
+ router-id 3.3.3.3
+ network 172.16.0.0 0.0.255.255 area 0
+ ! Advertises the default route (to the ISP) to R1 and R2
+ default-information originate
+ exit
+end
+write memory
