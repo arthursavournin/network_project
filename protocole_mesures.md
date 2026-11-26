@@ -113,7 +113,7 @@ Pour le rallumer (expérience 3) : même chose avec `no shutdown` à la place de
 
 ---
 
-## Expérience 4 – Panne d'un routeur entier (bonus)
+## Expérience 4 – Panne d'un routeur entier
 
 **But :** montrer la limite de notre design.
 
@@ -126,7 +126,7 @@ Pour le rallumer (expérience 3) : même chose avec `no shutdown` à la place de
 | Statique | | |
 | OSPF | | |
 
-**Attendu :** non, dans les deux cas. Tout l'étage 2 passe par R2, c'est un **point de défaillance unique**. À mettre dans les limites du rapport.
+**Attendu :** non, dans les deux cas. Tout l'étage 2 passe par R2, c'est un **point de défaillance unique** -> une des limites de notre projet
 
 Rallumer R2 ensuite et attendre 1 minute.
 
@@ -145,9 +145,3 @@ Rallumer R2 ensuite et attendre 1 minute.
 | PC1-1 → Laptop-Invite | `ping 192.168.0.101` | **Ne répond pas** | |
 
 ---
-
-## Limites à signaler dans le rapport
-
-- **Le temps n'est pas exact.** Le temps de Packet Tracer n'est pas parfaitement réel, donc les temps de coupure sont **approximatifs**. On compare surtout le statique et OSPF entre eux.
-- **Le lien lent n'est lent que sur le papier.** `bandwidth 10000` change le choix d'OSPF, mais le câble reste Gigabit : le RTT ne sera pas plus long par ce lien.
-- **Les premiers pings perdus sont normaux** au début d'un test, le temps que les routeurs apprennent les adresses MAC (ARP). Ne pas les compter comme une panne.
