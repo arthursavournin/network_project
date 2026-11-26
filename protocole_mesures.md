@@ -4,13 +4,6 @@
 
 **Fichiers utilisés :** `pme_statique.pkt` et `pme_ospf.pkt`, dans le dossier `Projet final`.
 
-> **Mise à jour après les premières mesures (statique, 25/11) :**
-> - On envoie les pings **depuis PC2-1 vers PC1-1** (même lien R1–R2 traversé). C'est plus pratique : on garde la fenêtre de PC2-1 ouverte à gauche et celle de R1 à droite (case « Top » cochée).
-> - Pour couper le lien, on utilise R1 > onglet **Config** > **GigabitEthernet0/1** > case **Port Status**. Décocher revient à `shutdown`, cocher à `no shutdown`.
-> - Un ping sans réponse met environ 4 secondes à s'afficher dans Packet Tracer. On compte donc les **pings perdus**, sans les convertir en secondes.
-> - En statique, le résultat est toujours le même (pas de rétablissement) : **3 essais suffisent**. En OSPF, on garde **10 essais**.
-> - Utiliser `ping -n 20` (ou 30) : 20 pings suffisent largement.
-
 ---
 
 ## Avant chaque expérience (à faire à chaque ouverture d'un fichier)
