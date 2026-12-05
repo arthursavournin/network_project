@@ -13,9 +13,8 @@ Design, build (Cisco Packet Tracer 9.0.1) and evaluation of the network of a sma
 | `configs/` | Router configurations (to paste into the CLI) |
 | `measurement_protocol.md` | Experiment protocol, step by step |
 | `results/measurements.csv` | Raw measurements |
-| `results/figures/` | Charts |
+| `results/figures/topology.png` | Network screenshot (the charts are created by `graphique.py`) |
 | `final_project_report.docx` | Report |
-| `final_presentation.pptx` | Presentation (10 slides) |
 
 ## Reproducing the results
 

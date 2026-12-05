@@ -13,9 +13,8 @@ Conception, construction (Cisco Packet Tracer 9.0.1) et évaluation du réseau d
 | `configs/` | Configurations des routeurs (à coller dans le CLI)|
 | `protocole_mesures.md` | Protocole des expériences, étape par étape |
 | `resultats/mesures.csv` | Mesures brutes |
-| `resultats/figures/` | Graphiques |
+| `resultats/figures/topologie.png` | Capture du réseau (les graphiques sont créés par `graphique.py`) |
 | `rapport_projet_final.docx` | Rapport |
-| `presentation_projet_final.pptx` | Présentation (10 slides) |
 
 ## Reproduire les résultats
 
