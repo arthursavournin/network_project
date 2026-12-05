@@ -1,36 +1,36 @@
 ! =====================================================================
-! R1 - Routeur de l'etage 1 (Administratif)
-! Config de base : adresses + relais DHCP. Le routage est a part
-! (voir 2_routage/).
+! R1 - Floor 1 router (Administration)
+! Base config: addresses + DHCP relay. Routing is separate
+! (see 2_routage/).
 ! =====================================================================
 enable
 configure terminal
 hostname R1
-! Evite que le routeur cherche a "resoudre" une commande mal tapee
+! Stops the router from trying to "resolve" a mistyped command
 no ip domain-lookup
 !
-! --- LAN Etage 1 : 172.16.10.0/24 -----------------------------------
+! --- Floor 1 LAN: 172.16.10.0/24 ------------------------------------
 interface GigabitEthernet0/0
  description LAN Etage 1 - Administratif
  ip address 172.16.10.1 255.255.255.0
- ! Les demandes DHCP sont en broadcast et ne traversent pas un routeur :
- ! on les relaie vers le serveur DHCP (SRV-INFRA, au RDC)
+ ! DHCP requests are broadcasts and do not cross a router:
+ ! we relay them to the DHCP server (SRV-INFRA, on the ground floor)
  ip helper-address 172.16.30.10
  no shutdown
  exit
 !
-! --- Lien rapide vers R2 : 172.16.255.0/30 --------------------------
+! --- Fast link to R2: 172.16.255.0/30 -------------------------------
 interface GigabitEthernet0/1
  description Lien vers R2
  ip address 172.16.255.1 255.255.255.252
  no shutdown
  exit
 !
-! --- Lien lent (secours) vers R3 : 172.16.255.8/30 ------------------
+! --- Slow (backup) link to R3: 172.16.255.8/30 ----------------------
 interface GigabitEthernet0/2
  description Lien lent vers R3 (secours)
  ip address 172.16.255.9 255.255.255.252
- ! On declare 10 Mb/s (en kbit/s). OSPF en deduit le cout : 10^8 / 10^7 = 10
+ ! We declare 10 Mb/s (in kbit/s). OSPF derives the cost: 10^8 / 10^7 = 10
  bandwidth 10000
  no shutdown
  exit

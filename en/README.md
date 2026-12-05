@@ -22,7 +22,11 @@ Design, build (Cisco Packet Tracer 9.0.1) and evaluation of the network of a sma
 1. Open `network_static.pkt` or `network_ospf.pkt` in Packet Tracer 9.0.1 and wait 1 minute.
 2. Follow `measurement_protocol.md`.
 3. Add the measurements to `results/measurements.csv`.
-4. Create the charts and the report.
+4. Recreate the charts with the `graphique.py` script, at the root of the repository (set `LANGUE = "EN"` at the top of the file), then update the report:
+   ```bash
+   pip install matplotlib
+   python3 graphique.py
+   ```
 
 ## The network in brief
 

@@ -22,7 +22,11 @@ Conception, construction (Cisco Packet Tracer 9.0.1) et évaluation du réseau d
 1. Ouvrir `pme_statique.pkt` ou `pme_ospf.pkt` dans Packet Tracer 9.0.1 et attendre 1 minute.
 2. Suivre `protocole_mesures.md`.
 3. Ajouter les mesures dans `resultats/mesures.csv`.
-4. Créer les graphiques et le rapport 
+4. Recréer les graphiques avec le script `graphique.py`, à la racine du dépôt (mettre `LANGUE = "FR"` en haut du fichier), puis mettre à jour le rapport :
+   ```bash
+   pip install matplotlib
+   python3 graphique.py
+   ```
 
 ## Le réseau en bref
 

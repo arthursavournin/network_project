@@ -1,24 +1,24 @@
 ! =====================================================================
-! VARIANTE 1 - ROUTAGE STATIQUE (baseline)
-! A appliquer dans le fichier pme_statique.pkt, APRES la config de base.
+! VARIANT 1 - STATIC ROUTING (baseline)
+! Apply in the file pme_statique.pkt, AFTER the base config.
 !
-! Choix de l'administrateur : tout le trafic passe par les liens rapides
-! (R1 <-> R2 <-> R3). Le lien lent R1 <-> R3 n'est pas utilise.
-! Aucune route de secours : si un lien tombe, rien ne se reconfigure.
-! C'est justement ce qu'on veut comparer a OSPF.
+! Administrator's choice: all traffic uses the fast links
+! (R1 <-> R2 <-> R3). The slow R1 <-> R3 link is not used.
+! No backup route: if a link goes down, nothing reconfigures itself.
+! This is exactly what we want to compare with OSPF.
 !
-! Syntaxe : ip route <reseau destination> <masque> <prochain saut>
+! Syntax: ip route <destination network> <mask> <next hop>
 ! =====================================================================
 
 
 ! ------------------------------ R1 -----------------------------------
 enable
 configure terminal
-! Etage 2 : par R2
+! Floor 2: via R2
 ip route 172.16.20.0 255.255.255.0 172.16.255.2
-! Serveurs : par R2 (lien rapide), pas par le lien lent direct
+! Servers: via R2 (fast link), not via the direct slow link
 ip route 172.16.30.0 255.255.255.0 172.16.255.2
-! Internet (tout le reste) : par R2, qui passera a R3
+! Internet (everything else): via R2, which forwards to R3
 ip route 0.0.0.0 0.0.0.0 172.16.255.2
 end
 write memory
@@ -27,23 +27,23 @@ write memory
 ! ------------------------------ R2 -----------------------------------
 enable
 configure terminal
-! Etage 1 : par R1
+! Floor 1: via R1
 ip route 172.16.10.0 255.255.255.0 172.16.255.1
-! Serveurs : par R3
+! Servers: via R3
 ip route 172.16.30.0 255.255.255.0 172.16.255.6
-! Internet : par R3
+! Internet: via R3
 ip route 0.0.0.0 0.0.0.0 172.16.255.6
 end
 write memory
 
 
 ! ------------------------------ R3 -----------------------------------
-! (la route par defaut vers le FAI est deja dans la config de base)
+! (the default route to the ISP is already in the base config)
 enable
 configure terminal
-! Etage 1 : par R2 (lien rapide)
+! Floor 1: via R2 (fast link)
 ip route 172.16.10.0 255.255.255.0 172.16.255.5
-! Etage 2 : par R2
+! Floor 2: via R2
 ip route 172.16.20.0 255.255.255.0 172.16.255.5
 end
 write memory
