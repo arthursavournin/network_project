@@ -1,17 +1,17 @@
 ! =====================================================================
-! VARIANT 2 - OSPF (link state = Dijkstra)
-! Apply in the file pme_ospf.pkt, AFTER the base config.
+! VARIANTE 2 - OSPF (etat de liens = Dijkstra)
+! A appliquer dans le fichier pme_ospf.pkt, APRES la config de base.
 !
-! Each router knows the full map of the network and computes the
-! shortest paths itself with Dijkstra. Metric = cost = 10^8 / bandwidth:
-! 1 for a Gigabit link, 10 for the slow link (bandwidth 10000).
-! -> from R1 to the servers: via R2 = 1 + 1 = 2  <  direct = 10
-!    so OSPF goes through R2 (the fast path).
+! Chaque routeur connait la carte complete du reseau et calcule lui-meme
+! les plus courts chemins avec Dijkstra. Metrique = cout = 10^8 / bande
+! passante : 1 pour un lien Gigabit, 10 pour le lien lent (bandwidth 10000).
+! -> de R1 vers les serveurs : par R2 = 1 + 1 = 2  <  direct = 10
+!    donc OSPF passe par R2 (le chemin rapide).
 !
-! router ospf 1 : "1" = local process number, not important
-! router-id     : name of the router in the graph (readable in "show")
-! network ... 0.0.255.255 area 0 : wildcard mask of the /16 -> enables
-!                 OSPF on every 172.16.x.x interface, in a single area
+! router ospf 1 : "1" = numero de processus local, sans importance
+! router-id     : nom du routeur dans le graphe (lisible dans les "show")
+! network ... 0.0.255.255 area 0 : masque inverse du /16 -> active OSPF sur
+!                 toutes les interfaces en 172.16.x.x, dans une seule zone
 ! =====================================================================
 
 
@@ -43,7 +43,7 @@ configure terminal
 router ospf 1
  router-id 3.3.3.3
  network 172.16.0.0 0.0.255.255 area 0
- ! Advertises the default route (to the ISP) to R1 and R2
+ ! Annonce la route par defaut (vers le FAI) a R1 et R2
  default-information originate
  exit
 end

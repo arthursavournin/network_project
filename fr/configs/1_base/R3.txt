@@ -1,18 +1,18 @@
 ! =====================================================================
-! R3 - Ground floor router (server room) + edge router to the ISP (FAI)
-! Base config: addresses + NAT/PAT + default route to the ISP.
-! Internal routing is separate (see 2_routage/).
+! R3 - Routeur du RDC (salle serveurs) + routeur de bordure vers le FAI
+! Config de base : adresses + NAT/PAT + route par defaut vers le FAI.
+! Le routage interne est a part (voir 2_routage/).
 !
-! BEFORE: power R3 off (Physical tab), insert an HWIC-2T module in the
-! first HWIC slot, power it on. It shows up as Serial0/0/0.
-! (check with "show ip interface brief" and adapt if the name differs)
+! AVANT : eteindre R3 (onglet Physical), inserer un module HWIC-2T dans
+! le premier slot HWIC, rallumer. Il apparait comme Serial0/0/0.
+! (verifier avec "show ip interface brief" et adapter si le nom differe)
 ! =====================================================================
 enable
 configure terminal
 hostname R3
 no ip domain-lookup
 !
-! --- Server LAN: 172.16.30.0/24 -------------------------------------
+! --- LAN Serveurs : 172.16.30.0/24 ----------------------------------
 interface GigabitEthernet0/0
  description LAN RDC - Serveurs
  ip address 172.16.30.1 255.255.255.0
@@ -20,7 +20,7 @@ interface GigabitEthernet0/0
  no shutdown
  exit
 !
-! --- Fast link to R2: 172.16.255.4/30 -------------------------------
+! --- Lien rapide vers R2 : 172.16.255.4/30 --------------------------
 interface GigabitEthernet0/1
  description Lien vers R2
  ip address 172.16.255.6 255.255.255.252
@@ -28,18 +28,18 @@ interface GigabitEthernet0/1
  no shutdown
  exit
 !
-! --- Slow (backup) link to R1: 172.16.255.8/30 ----------------------
+! --- Lien lent (secours) vers R1 : 172.16.255.8/30 ------------------
 interface GigabitEthernet0/2
  description Lien lent vers R1 (secours)
  ip address 172.16.255.10 255.255.255.252
- ! Same value as on the other side (R1), otherwise the OSPF cost would
- ! differ depending on the direction
+ ! Meme valeur que de l'autre cote (R1), sinon le cout OSPF serait
+ ! different selon le sens
  bandwidth 10000
  ip nat inside
  no shutdown
  exit
 !
-! --- WAN link to the ISP: 203.0.113.0/30 (public address) -----------
+! --- Liaison WAN vers le FAI : 203.0.113.0/30 (adresse publique) ----
 interface Serial0/0/0
  description WAN vers FAI
  ip address 203.0.113.2 255.255.255.252
@@ -48,14 +48,14 @@ interface Serial0/0/0
  exit
 !
 ! --- NAT / PAT ------------------------------------------------------
-! access-list 1 filters nothing: it says WHICH addresses are translated
-! (the whole company block 172.16.0.0/16)
+! access-list 1 ne filtre rien : elle dit QUELLES adresses on traduit
+! (tout le bloc de l'entreprise 172.16.0.0/16)
 access-list 1 permit 172.16.0.0 0.0.255.255
-! All these addresses go out with the IP of S0/0/0 (203.0.113.2).
-! "overload" = PAT: sessions are told apart by their port numbers
+! Toutes ces adresses sortent avec l'IP de S0/0/0 (203.0.113.2).
+! "overload" = PAT : les sessions sont distinguees par les ports
 ip nat inside source list 1 interface Serial0/0/0 overload
 !
-! --- Default route: everything unknown goes to the ISP --------------
+! --- Route par defaut : tout ce qui n'est pas connu part vers le FAI -
 ip route 0.0.0.0 0.0.0.0 203.0.113.1
 !
 end
