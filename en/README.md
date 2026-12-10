@@ -42,7 +42,7 @@ The Packet Tracer files were built in French, so a few device and network names 
 | Name | Meaning |
 |---|---|
 | `FAI` | ISP router (*Fournisseur d'Accès à Internet*) |
-| `PME` (in `PME-Salaries`, `intranet.pme.local`) | SME (small business) |
-| `PME-Salaries` | Staff Wi-Fi network (SSID) |
+| `PME` (in `PME-Salaries-E1`, `intranet.pme.local`) | SME (small business) |
+| `PME-Salaries-E1`, `PME-Salaries-E2` | Staff Wi-Fi networks (SSID), one per floor |
 | `PME-Invites`, `WIFI-INVITES`, `Laptop-Invite` | Guest Wi-Fi network, guest Wi-Fi router, guest laptop |
 | `Laptop-Salarie-1/2` | Staff laptops |
